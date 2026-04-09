@@ -1,0 +1,91 @@
+// Mock data pour tester l'application sans MongoDB
+export const mockEvents = [
+  {
+    _id: '1',
+    name: 'Concert de Jazz Live',
+    description: 'Une soirée musicale exceptionnelle',
+    date: new Date('2026-02-15'),
+    time: '19:00',
+    venue: 'Amphithéâtre Hassan II',
+    city: 'Casablanca',
+    price: 250,
+    totalSeats: 100,
+    availableSeats: 95,
+    imageUrl: 'https://via.placeholder.com/300x200',
+  },
+  {
+    _id: '2',
+    name: 'Festival de Musique Électronique',
+    description: 'Les meilleurs DJ du monde',
+    date: new Date('2026-03-20'),
+    time: '21:00',
+    venue: 'Stade Municipal',
+    city: 'Marrakech',
+    price: 300,
+    totalSeats: 500,
+    availableSeats: 450,
+    imageUrl: 'https://via.placeholder.com/300x200',
+  },
+  {
+    _id: '3',
+    name: 'Spectacle de Théâtre Classique',
+    description: 'Hamlet - Version moderne',
+    date: new Date('2026-02-28'),
+    time: '18:00',
+    venue: 'Théâtre Royal',
+    city: 'Rabat',
+    price: 150,
+    totalSeats: 200,
+    availableSeats: 150,
+    imageUrl: 'https://via.placeholder.com/300x200',
+  },
+];
+
+export const mockUsers = [
+  {
+    _id: '1',
+    email: 'ahmed@example.com',
+    password: 'password123',
+    firstName: 'Ahmed',
+    lastName: 'Hassan',
+    phone: '+212612345678',
+  },
+  {
+    _id: '2',
+    email: 'fatima@example.com',
+    password: 'password123',
+    firstName: 'Fatima',
+    lastName: 'Jamal',
+    phone: '+212687654321',
+  },
+];
+
+export const mockSeats = {
+  '1': Array.from({ length: 100 }, (_, i) => ({
+    _id: `seat-1-${i}`,
+    eventId: '1',
+    seatNumber: `${String.fromCharCode(65 + Math.floor(i / 20))}${(i % 20) + 1}`,
+    row: String.fromCharCode(65 + Math.floor(i / 20)),
+    column: (i % 20) + 1,
+    price: 250,
+    status: i < 5 ? 'reserved' : 'available',
+  })),
+  '2': Array.from({ length: 500 }, (_, i) => ({
+    _id: `seat-2-${i}`,
+    eventId: '2',
+    seatNumber: `${String.fromCharCode(65 + Math.floor(i / 50))}${(i % 50) + 1}`,
+    row: String.fromCharCode(65 + Math.floor(i / 50)),
+    column: (i % 50) + 1,
+    price: 300,
+    status: 'available',
+  })),
+  '3': Array.from({ length: 200 }, (_, i) => ({
+    _id: `seat-3-${i}`,
+    eventId: '3',
+    seatNumber: `${String.fromCharCode(65 + Math.floor(i / 20))}${(i % 20) + 1}`,
+    row: String.fromCharCode(65 + Math.floor(i / 20)),
+    column: (i % 20) + 1,
+    price: 150,
+    status: i < 50 ? 'reserved' : 'available',
+  })),
+};
