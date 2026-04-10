@@ -29,7 +29,7 @@ export async function GET(
         query = { eventId };
       }
 
-      seats = await Seat.find(query);
+      // Run cleanup first\n      await fetch('http://localhost:3000/api/seats/cleanup', { method: 'POST' });\n      seats = await Seat.find({ ...query, status: { $ne: 'reserved' } });
 
       if (seats.length === 0) {
         const event = await Event.findById(eventId) || await Event.findOne({ _id: eventId });

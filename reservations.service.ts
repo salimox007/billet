@@ -22,7 +22,7 @@ export class ReservationsService {
 
   async lockSeats(userId: string, seatIds: string[]): Promise<{ success: boolean; lockExpiry: Date }> {
     const now = new Date();
-    const lockExpiry = new Date(now.getTime() + 30000); // 30 seconds
+const lockExpiry = new Date(now.getTime() + 600000); // 10 minutes
 
     const result = await this.seatModel.updateMany(
       {

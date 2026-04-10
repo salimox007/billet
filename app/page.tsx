@@ -39,9 +39,7 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [refreshKey, setRefreshKey] = useState(0);
-  const [showDashboard, setShowDashboard] = useState(false);
-  const [userReservations, setUserReservations] = useState<any[]>([]);
+  const [refreshKey, setRefreshKey] = useState(0);\n  const [showDashboard, setShowDashboard] = useState(false);\n  const [userReservations, setUserReservations] = useState<any[]>([]);\n  const [isLocked, setIsLocked] = useState(false);\n  const [confirmLoading, setConfirmLoading] = useState(false);
 
   useEffect(() => {
     if (user) {
